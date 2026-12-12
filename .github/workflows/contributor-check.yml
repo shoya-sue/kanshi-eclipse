@@ -23,7 +23,7 @@ jobs:
     
     steps:
       - name: Check PR title format
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const title = context.payload.pull_request.title;
@@ -44,7 +44,7 @@ jobs:
             }
 
       - name: Check PR description
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const body = context.payload.pull_request.body || '';
@@ -68,7 +68,7 @@ jobs:
     
     steps:
       - name: Check if first-time contributor
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const { data: pulls } = await github.rest.pulls.list({
@@ -179,7 +179,7 @@ jobs:
 
       - name: Post feedback comment
         if: hashFiles('pr-feedback.md') != ''
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');
@@ -239,7 +239,7 @@ jobs:
     
     steps:
       - name: Generate summary for maintainers
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const jobs = {
